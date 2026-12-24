@@ -14,7 +14,9 @@
   \setmainfont{Times New Roman}
   \usepackage{xeCJK}
   \IfFontExistsTF{Songti SC}
-    {\setCJKmainfont[BoldFont={Songti SC}, BoldFeatures={FakeBold=2}, ItalicFont={Kaiti SC}]{Songti SC}}
+    {\IfFontExistsTF{Kaiti SC}
+      {\setCJKmainfont[BoldFont={Songti SC}, BoldFeatures={FakeBold=2}, ItalicFont={Kaiti SC}]{Songti SC}}
+      {\setCJKmainfont[BoldFont={Songti SC}, BoldFeatures={FakeBold=2}]{Songti SC}}}
     {\IfFontExistsTF{Noto Serif CJK SC}
       {\setCJKmainfont{Noto Serif CJK SC}}
       {\IfFontExistsTF{Hiragino Sans GB}
@@ -40,12 +42,8 @@
 \usepackage[english]{babel}
 \usepackage{tabularx}
 \usepackage{graphicx}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,backgrounds,calc,fit,positioning}
 \usepackage{xcolor}
 \definecolor{StoryBlue}{HTML}{0B4AA2}
-\definecolor{StoryLight}{HTML}{EAF1FB}
-\definecolor{StoryGreen}{HTML}{008C73}
 % \input{glyphtounicode} % pdfTeX only, not needed for LuaLaTeX
 
 \begin{comment}
@@ -131,9 +129,8 @@ strokes, sans-serif fonts are sans (without) these strokes.
 
 \newcommand{\CVSubItem}[1]{\CVItem{#1}\vspace{-4pt}}
 \newcommand{\ContactLink}[2]{\href{#1}{\underline{\strut #2}}}
-\newcommand{\DOILink}[1]{\href{https://doi.org/#1}{doi:#1}}
-\newcommand{\ArxivLink}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\ProjectLink}[2]{\href{#1}{#2}}
+\newcommand{\WorkLink}[2]{\ProjectLink{#1}{\textit{#2}}}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
@@ -143,99 +140,7 @@ strokes, sans-serif fonts are sans (without) these strokes.
 \newcommand{\CVItemListStart}{\begin{itemize}}
 \newcommand{\CVItemListEnd}{\end{itemize}\vspace{-5pt}}
 
-\newcommand{\ResearchWork}[3]{%
-  \textbf{#1}%
-  \if\relax\detokenize{#2}\relax\else
-    \ (\if\relax\detokenize{#3}\relax #2\else\ProjectLink{#3}{#2}\fi)%
-  \fi\\[0.5pt]
-}
-\newcommand{\ResearchClassBox}[5]{
-  \node[
-    draw=StoryBlue,
-    fill=StoryLight,
-    rounded corners=2pt,
-    text width=4.55cm,
-    minimum height=3.75cm,
-    align=left,
-    inner sep=6pt,
-    anchor=north
-  ] (#1) at (#2,-0.10) {
-    \centering\color{StoryBlue}\small\textbf{#3}\par
-    \vspace{3pt}
-    \raggedright\fontsize{8.2}{9.6}\selectfont #4\par
-    \vspace{4pt}
-    \raggedright\fontsize{8.2}{9.8}\selectfont #5
-  };
-}
 \newcommand{\ResearchParagraphTitle}[1]{\textcolor{StoryBlue}{\bfseries #1}}
-\newcommand{\ResearchStoryDiagram}{
-\begin{center}
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[font=\scriptsize]
-  \node[
-    draw=StoryGreen,
-    fill=StoryGreen!6,
-    rounded corners=2pt,
-    text width=16.1cm,
-    minimum height=0.72cm,
-    align=center,
-    inner sep=4pt,
-    anchor=south
-  ] (current) at (5.50,0.82) {
-    \color{StoryGreen}\textbf{Internship topic: Agent for automated chip-kernel optimization across new domains and long-horizon tasks}\par
-    \vspace{1pt}\tiny Extensible dataflow-chip kernel benchmark
-    \enspace\textbar\enspace Multi-path layered knowledge \& skills
-    \enspace\textbar\enspace Full-spectrum data \& training workflows
-  };
-
-  \node[anchor=base, text=StoryBlue, font=\small\bfseries] (researchlabel) at (5.50,0.20) {Research work};
-
-  \ResearchClassBox{arch}{0}{Architecture description \& exploration}
-    {Analysis, formal methods, and DSLs describe and explore architecture design spaces.}
-    {
-      \ResearchWork{ISAMORE}{ASPLOS '26}{https://doi.org/10.1145/3779212.3790162}
-      \ResearchWork{ScaleISA}{ASPLOS '27}{https://doi.org/10.1145/3845814.3850048}
-      \ResearchWork{Cayman}{DAC '25}{https://doi.org/10.1109/DAC63849.2025.11132875}
-      \ResearchWork{APS}{ICCAD '25}{https://doi.org/10.1109/ICCAD66269.2025.11240817}
-      \ResearchWork{Aquas}{ICCAD '26}{https://uv-xiao.github.io/assets/pdf/aquas_iccad.pdf}
-    }
-
-  \ResearchClassBox{synth}{5.50}{Chip DSL \& compilation}
-    {DSLs, multi-level IRs, and compiler stacks lower architecture intent into hardware.}
-    {
-      \ResearchWork{Hector}{ICCAD '22}{https://doi.org/10.1145/3508352.3549370}
-      \ResearchWork{Cement}{FPGA '24}{https://doi.org/10.1145/3626202.3637561}
-      \ResearchWork{Cement2}{preprint}{https://arxiv.org/abs/2511.15073}
-      \ResearchWork{Clay}{ICCAD '25}{https://doi.org/10.1109/ICCAD66269.2025.11240669}
-      \ResearchWork{SkyEgg}{ASPLOS '27}{https://uv-xiao.github.io/assets/pdf/skyegg_asplos27.pdf}
-    }
-
-  \ResearchClassBox{systems}{11.0}{Compiler optimization \& LLM systems}
-    {LLMs advance compiler/co-design workflows; compiler/runtime systems support LLM execution.}
-    {
-      \ResearchWork{EggMind}{ICLR '27}{https://openreview.net/forum?id=8fwlTxDgf1}
-      \ResearchWork{IntelliC}{GitHub}{https://github.com/uv-xiao/IntelliC}
-      \ResearchWork{Spine}{GitHub}{https://github.com/arch-of-shadow/spine}
-      \ResearchWork{PTO Runtime}{GitHub}{https://github.com/hw-native-sys/simpler}
-      \ResearchWork{Hive}{preprint}{https://arxiv.org/abs/2604.17353}
-    }
-
-  \begin{scope}[on background layer]
-    \node[
-      draw=StoryBlue!75,
-      fill=StoryBlue!3,
-      rounded corners=3pt,
-      line width=0.7pt,
-      fit=(researchlabel)(arch)(synth)(systems),
-      inner xsep=9pt,
-      inner ysep=7pt
-    ] {};
-  \end{scope}
-
-\end{tikzpicture}
-}
-\end{center}
-}
 
 %------------------------------------------------------------------------------
 % CV STARTS HERE  %
@@ -337,51 +242,53 @@ information though). Whatever order you choose be consistent throughout.
       {Large Language Model Algorithm Intern}{June 2026 -- Present}
       {ByteDance Seed}{Beijing, China}
       \CVItemListStart
-        \CVItem{Created an extensible benchmark of kernel programming and optimization tasks for dataflow-architecture chips.}
-        \CVItem{Developed a layered knowledge and skill system across multiple compilation paths and full-spectrum data collection and training workflows for continual model evolution.}
-        \CVItem{Pursuing the ultimate goal of developing a methodology and workflow that enable models and agents to rapidly acquire expert-level kernel optimization capabilities for new chip architectures.}
+        \CVItem{Build an end-to-end agent and post-training stack for dataflow and emerging chip architectures---spanning evaluation environments, chip toolchains, test-time scaling, and model training.}
+        \CVItem{Develop extensible real-silicon and isomorphic virtual-chip benchmarks (with mechanical anti-cheat, roofline scoring, and precision verification), a silicon-calibrated microarchitecture simulator, and a Lean 4 formal verification loop.}
+        \CVItem{Integrate layered hardware skills, playbooks, and Copilot-driven test-time scaling with SFT, model merging, on-policy distillation, and real-silicon RL, coordinated via multi-agent experimentation and resource orchestration.}
+        \CVItem{Goal: a repeatable methodology for models and agents to rapidly acquire expert-level programming, verification, and optimization capabilities on brand-new chip architectures.}
       \CVItemListEnd
   \CVSubHeadingListEnd
 
 \section{Research}
 
-My research follows a compiler-driven approach to agile hardware-software co-design. Three coupled threads form a closed loop: architecture description and exploration discovers and formalizes reusable hardware capabilities; chip DSL and compilation express those capabilities and lower them into implementations; compiler optimization and LLM systems improve the resulting compiler, execution, and co-design workflows. My current work creates an extensible benchmark of kernel programming and optimization tasks for dataflow-architecture chips, develops a layered knowledge and skill system across multiple compilation paths, and builds full-spectrum data collection and training workflows for continual model evolution. The ultimate goal is a methodology and workflow that enable models and agents to rapidly acquire expert-level kernel optimization capabilities for new chip architectures.
-
-\ResearchStoryDiagram
+My research follows a compiler-driven approach to agile hardware-software co-design. Three coupled threads form a closed loop: architecture description and exploration discovers and formalizes reusable hardware capabilities; chip DSL and compilation express those capabilities and lower them into implementations; compiler optimization and LLM systems improve the resulting compiler, execution, and co-design workflows.
 
 \smallskip
-\noindent \ResearchParagraphTitle{Architecture description and exploration.} I combine compiler analysis, formal methods, and architecture DSLs to represent and search design spaces while connecting customized hardware capabilities to programmable software. \textit{ISAMORE} (\ProjectLink{https://doi.org/10.1145/3779212.3790162}{DOI}) discovers reusable custom instructions by anti-unifying equivalent program fragments; \textit{ScaleISA} (\ProjectLink{https://doi.org/10.1145/3845814.3850048}{DOI}, ASPLOS 2027) extends ISAMORE to MLIR and identifies scalable instructions with multi-level e-graph anti-unification; \textit{Cayman} (\ProjectLink{https://doi.org/10.1109/DAC63849.2025.11132875}{DOI}) identifies accelerator opportunities in complete applications while co-optimizing control flow and data access; \textit{APS} (\ProjectLink{https://doi.org/10.1109/ICCAD66269.2025.11240817}{DOI}, \ProjectLink{https://github.com/pku-liang/APS}{GitHub}) and \textit{Aquas} (\ProjectLink{https://uv-xiao.github.io/assets/pdf/aquas_iccad.pdf}{ICCAD 2026}) describe customized architectures through DSLs and expose them through complete hardware/software compiler stacks.
+\noindent \ResearchParagraphTitle{Current work.} At ByteDance Seed, I build an end-to-end agent and post-training stack for dataflow and emerging chip architectures---spanning evaluation environments, chip toolchains, test-time scaling, and model training. On the systems side, it combines extensible real-silicon and isomorphic virtual-chip benchmarks (with mechanical anti-cheat, roofline scoring, and precision verification) with a silicon-calibrated microarchitecture simulator and a Lean 4 formal verification loop that give agents fast, rigorous feedback. On the model side, it integrates layered hardware skills, playbooks, and Copilot-driven test-time scaling with SFT, model merging, on-policy distillation, and real-silicon RL, coordinated via multi-agent experimentation and resource orchestration. The goal is a repeatable methodology that enables models and agents to rapidly acquire expert-level programming, verification, and optimization capabilities on brand-new chip architectures.
 
 \smallskip
-\noindent \ResearchParagraphTitle{Chip DSL and compilation.} I create DSLs and intermediate representations at multiple abstraction levels, then develop compilation and synthesis passes that optimize timing, microarchitecture, implementation selection, mapping, and scheduling. \textit{Hector} (\ProjectLink{https://doi.org/10.1145/3508352.3549370}{DOI}, \ProjectLink{https://github.com/pku-liang/Hector}{GitHub}) provides multi-level MLIR foundations; \textit{Cement} (\ProjectLink{https://doi.org/10.1145/3626202.3637561}{DOI}) and \textit{Cement2} (\ProjectLink{https://arxiv.org/abs/2511.15073}{preprint}) introduce cycle-deterministic DSL and temporal-transaction abstractions; \textit{Clay} (\ProjectLink{https://doi.org/10.1109/ICCAD66269.2025.11240669}{DOI}) makes ASIP instructions microarchitecture-aware; \textit{SkyEgg} (\ProjectLink{https://uv-xiao.github.io/assets/pdf/skyegg_asplos27.pdf}{PDF}, ASPLOS 2027) jointly optimizes heterogeneity-aware implementation selection and scheduling with e-graphs.
+\noindent \ResearchParagraphTitle{Architecture description and exploration.} I combine compiler analysis, formal methods, and architecture DSLs to represent and search design spaces while connecting customized hardware capabilities to programmable software. \WorkLink{https://doi.org/10.1145/3779212.3790162}{ISAMORE} (ASPLOS 2026) discovers reusable custom instructions by anti-unifying equivalent program fragments; \WorkLink{https://doi.org/10.1145/3845814.3850048}{ScaleISA} (ASPLOS 2027) extends ISAMORE to MLIR and identifies scalable instructions with multi-level e-graph anti-unification; \WorkLink{https://doi.org/10.1109/DAC63849.2025.11132875}{Cayman} (DAC 2025) identifies accelerator opportunities in complete applications while co-optimizing control flow and data access; \WorkLink{https://doi.org/10.1109/ICCAD66269.2025.11240817}{APS} (ICCAD 2025) and \WorkLink{https://uv-xiao.github.io/assets/pdf/aquas_iccad.pdf}{Aquas} (ICCAD 2026) describe customized architectures through DSLs and expose them through complete hardware/software compiler stacks.
 
 \smallskip
-\noindent \ResearchParagraphTitle{Compiler optimization and LLM systems.} I explore LLMs for compiler and hardware-software co-design workflows, together with compiler and system support for LLM workloads. \textit{EggMind} (\ProjectLink{https://openreview.net/forum?id=8fwlTxDgf1}{OpenReview}, ICLR 2027) synthesizes reusable equality-saturation strategies; \textit{IntelliC} (\ProjectLink{https://github.com/uv-xiao/IntelliC}{GitHub}) studies inspectable representations for human-model compilation; \textit{Spine} (\ProjectLink{https://github.com/arch-of-shadow/spine}{GitHub}) organizes verification-bounded cross-layer co-synthesis; \textit{PTO Runtime} (\ProjectLink{https://github.com/hw-native-sys/simpler}{GitHub}) supports dynamic kernel fusion and distributed execution of compiled task graphs on Ascend chips and LingQu SuperPods; \textit{Hive} (\ProjectLink{https://arxiv.org/abs/2604.17353}{preprint}) provides multi-agent inference infrastructure.
+\noindent \ResearchParagraphTitle{Chip DSL and compilation.} I create DSLs and intermediate representations at multiple abstraction levels, then develop compilation and synthesis passes that optimize timing, microarchitecture, implementation selection, mapping, and scheduling. \WorkLink{https://doi.org/10.1145/3508352.3549370}{Hector} (ICCAD 2022) provides multi-level MLIR foundations; \WorkLink{https://doi.org/10.1145/3626202.3637561}{Cement} (FPGA 2024) and \WorkLink{https://arxiv.org/abs/2511.15073}{Cement2} introduce cycle-deterministic DSL and temporal-transaction abstractions; \WorkLink{https://doi.org/10.1109/ICCAD66269.2025.11240669}{Clay} (ICCAD 2025) makes ASIP instructions microarchitecture-aware; \WorkLink{https://uv-xiao.github.io/assets/pdf/skyegg_asplos27.pdf}{SkyEgg} (ASPLOS 2027) jointly optimizes heterogeneity-aware implementation selection and scheduling with e-graphs.
+
+\smallskip
+\noindent \ResearchParagraphTitle{Compiler optimization and LLM systems.} I explore LLMs for compiler and hardware-software co-design workflows, together with compiler and system support for LLM workloads. \WorkLink{https://openreview.net/forum?id=8fwlTxDgf1}{EggMind} (ICLR 2027) synthesizes reusable equality-saturation strategies; \WorkLink{https://github.com/uv-xiao/IntelliC}{IntelliC} studies inspectable representations for human-model compilation; \WorkLink{https://github.com/arch-of-shadow/spine}{Spine} organizes verification-bounded cross-layer co-synthesis; \WorkLink{https://github.com/hw-native-sys/simpler}{PTO Runtime} supports dynamic kernel fusion and distributed execution of compiled task graphs on Ascend chips and LingQu SuperPods; \WorkLink{https://arxiv.org/abs/2604.17353}{Hive} provides multi-agent inference infrastructure.
 
 
 \section{Publications}
 
 \CVItemListStart
-\CVItem{Chenyun Yin*, \textbf{Youwei Xiao*}, Yuze Luo, Yuyang Zou, and Yun Liang. 2027. Taming Equality Saturation by Synthesizing Reusable Strategies. In Proceedings of the Fifteenth International Conference on Learning Representations (ICLR 2027). \ProjectLink{https://openreview.net/forum?id=8fwlTxDgf1}{OpenReview}. (*Equal contribution)}
-\CVItem{Yitian Sun, \textbf{Youwei Xiao}, Yuyang Zou, Chenyun Yin, and Yun Liang. 2027. Customizing Scalable Instructions via Multi-Level E-Graph Anti-Unification. In Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '27). \DOILink{10.1145/3845814.3850048}.}
-\CVItem{Yuyang Zou*, \textbf{Youwei Xiao*}, Yitian Sun, and Yun Liang. 2027. SkyEgg: Heterogeneity-Aware Hardware Synthesis via Equality Saturation. In Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '27). \ProjectLink{https://uv-xiao.github.io/assets/pdf/skyegg_asplos27.pdf}{PDF}. (*Equal contribution)}
-\CVItem{\textbf{Youwei Xiao}, Chenyun Yin, Yitian Sun, and Yun Liang. 2026. Finding Reusable Instructions via E-Graph Anti-Unification. In Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '26). \DOILink{10.1145/3779212.3790162}. \textbf{\textcolor{red}{[Best Paper Award, 5/1048]}}}
-\CVItem{Yuyang Zou, \textbf{Youwei Xiao}, Yansong Xu, Chenyun Yin, Yuhao Luo, Yitian Sun, Ruifan Xu, Renze Chen, and Yun Liang. 2026. Aquas: Enhancing Domain Specialization through Holistic Hardware-Software Co-Optimization based on MLIR. In Proceedings of the 45th IEEE/ACM International Conference on Computer-Aided Design (ICCAD '26).}
-\CVItem{\textbf{Youwei Xiao}, Yuyang Zou, Yansong Xu, Yuhao Luo, Yitian Sun, Chenyun Yin, Ruifan Xu, Renze Chen, and Yun Liang. 2025. APS: Open-Source Hardware-Software Co-Design Framework for Agile Processor Specialization. In Proceedings of the 44th IEEE/ACM International Conference on Computer-Aided Design (ICCAD '25). \DOILink{10.1109/ICCAD66269.2025.11240817}. [Invited Paper]}
-\CVItem{Weijie Peng*, \textbf{Youwei Xiao*}, Yuyang Zou, Zizhang Luo, and Yun Liang. 2025. Clay: High-level ASIP Framework for Flexible Microarchitecture-Aware Instruction Customization. In Proceedings of the 44th IEEE/ACM International Conference on Computer-Aided Design (ICCAD '25). \DOILink{10.1109/ICCAD66269.2025.11240669}. (*Equal contribution)}
-\CVItem{\textbf{Youwei Xiao}, Fan Cui, Zizhang Luo, Weijie Peng, and Yun Liang. 2025. Cayman: Custom Accelerator Generation with Control Flow and Data Access Optimization. In Proceedings of the 62nd ACM/IEEE Design Automation Conference (DAC '25). \DOILink{10.1109/DAC63849.2025.11132875}.}
-\CVItem{\textbf{Youwei Xiao}, Zizhang Luo, and Yun Liang. 2025. cmt2: Rule-Based Hardware Description in Rust with Temporal Semantics. In 5th Workshop on Languages, Tools, and Techniques for Accelerator Design (LATTE '25).}
-\CVItem{Fan Cui, \textbf{Youwei Xiao}, Kexing Zhou, and Yun Liang. 2025. An Empirical Comparison of LLM-based Hardware Design and High-level Synthesis. In Proceedings of the 2025 ACM/SIGDA International Symposium on Field Programmable Gate Arrays (FPGA '25). \DOILink{10.1145/3706628.3708861}.}
-\CVItem{Fan Cui, Chenyang Yin, Kexing Zhou, \textbf{Youwei Xiao}, Guangyu Sun, Qiang Xu, Qipeng Guo, Yun Liang, Xingcheng Zhang, Demin Song, and Dahua Lin. 2024. OriGen: Enhancing RTL Code Generation with Code-to-Code Augmentation and Self-Reflection. In Proceedings of the 43rd IEEE/ACM International Conference on Computer-Aided Design (ICCAD '24). \DOILink{10.1145/3676536.3676830}.}
-\CVItem{\textbf{Youwei Xiao}, Zizhang Luo, Kexing Zhou, and Yun Liang. 2024. Cement: Streamlining FPGA Hardware Design with Cycle-Deterministic eHDL and Synthesis. In Proceedings of the 2024 ACM/SIGDA International Symposium on Field Programmable Gate Arrays (FPGA '24). \DOILink{10.1145/3626202.3637561}.}
-\CVItem{Ruifan Xu, \textbf{Youwei Xiao}, Jin Luo, and Yun Liang. 2022. HECTOR: A Multi-Level Intermediate Representation for Hardware Synthesis Methodologies. In Proceedings of the 41st IEEE/ACM International Conference on Computer-Aided Design (ICCAD '22). \DOILink{10.1145/3508352.3549370}.}
+\CVItem{Chenyun Yin*, \textbf{Youwei Xiao*}, Yuze Luo, Yuyang Zou, and Yun Liang. 2027. \ProjectLink{https://openreview.net/forum?id=8fwlTxDgf1}{Taming Equality Saturation by Synthesizing Reusable Strategies}. In Proceedings of the Fifteenth International Conference on Learning Representations (ICLR 2027). (*Equal contribution)}
+\CVItem{Yitian Sun, \textbf{Youwei Xiao}, Yuyang Zou, Chenyun Yin, and Yun Liang. 2027. \ProjectLink{https://doi.org/10.1145/3845814.3850048}{Customizing Scalable Instructions via Multi-Level E-Graph Anti-Unification}. In Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '27).}
+\CVItem{Yuyang Zou*, \textbf{Youwei Xiao*}, Yitian Sun, and Yun Liang. 2027. \ProjectLink{https://uv-xiao.github.io/assets/pdf/skyegg_asplos27.pdf}{SkyEgg: Heterogeneity-Aware Hardware Synthesis via Equality Saturation}. In Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '27). (*Equal contribution)}
+\CVItem{\textbf{Youwei Xiao}, Chenyun Yin, Yitian Sun, and Yun Liang. 2026. \ProjectLink{https://doi.org/10.1145/3779212.3790162}{Finding Reusable Instructions via E-Graph Anti-Unification}. In Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '26). \textbf{\textcolor{red}{[Best Paper Award, 5/1048]}}}
+\CVItem{Yuyang Zou, \textbf{Youwei Xiao}, Yansong Xu, Chenyun Yin, Yuhao Luo, Yitian Sun, Ruifan Xu, Renze Chen, and Yun Liang. 2026. \ProjectLink{https://uv-xiao.github.io/assets/pdf/aquas_iccad.pdf}{Aquas: Enhancing Domain Specialization through Holistic Hardware-Software Co-Optimization based on MLIR}. In Proceedings of the 45th IEEE/ACM International Conference on Computer-Aided Design (ICCAD '26).}
+\CVItem{\textbf{Youwei Xiao}, Yuyang Zou, Yansong Xu, Yuhao Luo, Yitian Sun, Chenyun Yin, Ruifan Xu, Renze Chen, and Yun Liang. 2025. \ProjectLink{https://doi.org/10.1109/ICCAD66269.2025.11240817}{APS: Open-Source Hardware-Software Co-Design Framework for Agile Processor Specialization}. In Proceedings of the 44th IEEE/ACM International Conference on Computer-Aided Design (ICCAD '25). [Invited Paper]}
+\CVItem{Weijie Peng*, \textbf{Youwei Xiao*}, Yuyang Zou, Zizhang Luo, and Yun Liang. 2025. \ProjectLink{https://doi.org/10.1109/ICCAD66269.2025.11240669}{Clay: High-level ASIP Framework for Flexible Microarchitecture-Aware Instruction Customization}. In Proceedings of the 44th IEEE/ACM International Conference on Computer-Aided Design (ICCAD '25). (*Equal contribution)}
+\CVItem{\textbf{Youwei Xiao}, Fan Cui, Zizhang Luo, Weijie Peng, and Yun Liang. 2025. \ProjectLink{https://doi.org/10.1109/DAC63849.2025.11132875}{Cayman: Custom Accelerator Generation with Control Flow and Data Access Optimization}. In Proceedings of the 62nd ACM/IEEE Design Automation Conference (DAC '25).}
+\CVItem{\textbf{Youwei Xiao}, Zizhang Luo, and Yun Liang. 2025. \ProjectLink{https://uv-xiao.github.io/assets/pdf/cmt2_latte.pdf}{cmt2: Rule-Based Hardware Description in Rust with Temporal Semantics}. In 5th Workshop on Languages, Tools, and Techniques for Accelerator Design (LATTE '25).}
+\CVItem{Fan Cui, \textbf{Youwei Xiao}, Kexing Zhou, and Yun Liang. 2025. \ProjectLink{https://doi.org/10.1145/3706628.3708861}{An Empirical Comparison of LLM-based Hardware Design and High-level Synthesis}. In Proceedings of the 2025 ACM/SIGDA International Symposium on Field Programmable Gate Arrays (FPGA '25).}
+\CVItem{Fan Cui, Chenyang Yin, Kexing Zhou, \textbf{Youwei Xiao}, Guangyu Sun, Qiang Xu, Qipeng Guo, Yun Liang, Xingcheng Zhang, Demin Song, and Dahua Lin. 2024. \ProjectLink{https://doi.org/10.1145/3676536.3676830}{OriGen: Enhancing RTL Code Generation with Code-to-Code Augmentation and Self-Reflection}. In Proceedings of the 43rd IEEE/ACM International Conference on Computer-Aided Design (ICCAD '24).}
+\CVItem{\textbf{Youwei Xiao}, Zizhang Luo, Kexing Zhou, and Yun Liang. 2024. \ProjectLink{https://doi.org/10.1145/3626202.3637561}{Cement: Streamlining FPGA Hardware Design with Cycle-Deterministic eHDL and Synthesis}. In Proceedings of the 2024 ACM/SIGDA International Symposium on Field Programmable Gate Arrays (FPGA '24).}
+\CVItem{Ruifan Xu, \textbf{Youwei Xiao}, Jin Luo, and Yun Liang. 2022. \ProjectLink{https://doi.org/10.1145/3508352.3549370}{HECTOR: A Multi-Level Intermediate Representation for Hardware Synthesis Methodologies}. In Proceedings of the 41st IEEE/ACM International Conference on Computer-Aided Design (ICCAD '22).}
 \CVItemListEnd
 
 \section{Preprints}
 
 \CVItemListStart
-\CVItem{Zizhang Luo, Yuhao Luo, \textbf{Youwei Xiao}, Yansong Xu, Runlin Guo, and Yun Liang. Hive: A Multi-Agent Infrastructure for Algorithm- and Task-Level Scaling. \ArxivLink{2604.17353}.}
-\CVItem{\textbf{Youwei Xiao}, Zizhang Luo, Weijie Peng, Yuyang Zou, and Yun Liang. Cement2: Temporal Hardware Transactions for High-Level and Efficient FPGA Programming. \ArxivLink{2511.15073}.}
+\CVItem{Zizhang Luo, Yuhao Luo, \textbf{Youwei Xiao}, Yansong Xu, Runlin Guo, and Yun Liang. \ProjectLink{https://arxiv.org/abs/2604.17353}{Hive: A Multi-Agent Infrastructure for Algorithm- and Task-Level Scaling}.}
+\CVItem{\textbf{Youwei Xiao}, Zizhang Luo, Weijie Peng, Yuyang Zou, and Yun Liang. \ProjectLink{https://arxiv.org/abs/2511.15073}{Cement2: Temporal Hardware Transactions for High-Level and Efficient FPGA Programming}.}
 \CVItemListEnd
 
 \section{Academic Service}
